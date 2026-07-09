@@ -1,5 +1,10 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { TOrdersData } from '@utils-types';
+import { getFeedsApi } from '../../utils/burger-api';
+
+export const fetchFeeds = createAsyncThunk('feed/fetchFeeds', async () =>
+  getFeedsApi()
+);
 
 const initialState: TOrdersData = {
   orders: [],
@@ -10,20 +15,20 @@ const initialState: TOrdersData = {
 export const feedSlice = createSlice({
   name: 'feed',
   initialState,
-  reducers: {
-    setFeed: (state, action: PayloadAction<TOrdersData>) => {
-      state.orders = action.payload.orders;
-      state.total = action.payload.total;
-      state.totalToday = action.payload.totalToday;
-    }
-  },
+  reducers: {},
   selectors: {
     getFeedOrders: (state) => state.orders,
     getFeedTotal: (state) => state.total,
     getFeedTotalToday: (state) => state.totalToday
+  },
+  extraReducers: (builder) => {
+    builder.addCase(fetchFeeds.fulfilled, (state, action) => {
+      state.orders = action.payload.orders;
+      state.total = action.payload.total;
+      state.totalToday = action.payload.totalToday;
+    });
   }
 });
 
-export const { setFeed } = feedSlice.actions;
 export const { getFeedOrders, getFeedTotal, getFeedTotalToday } =
   feedSlice.selectors;

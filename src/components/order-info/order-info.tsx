@@ -1,23 +1,24 @@
-import { FC, useEffect, useMemo, useState } from 'react';
+import { FC, useEffect, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Preloader } from '../ui/preloader';
 import { OrderInfoUI } from '../ui/order-info';
-import { TIngredient, TOrder } from '@utils-types';
-import { getOrderByNumberApi } from '../../utils/burger-api';
-import { useSelector } from '../../services/store';
+import { TIngredient } from '@utils-types';
+import { useDispatch, useSelector } from '../../services/store';
 import { getIngredients } from '../../services/slices/ingredientsSlice';
+import {
+  fetchOrderByNumber,
+  getOrderByNumber
+} from '../../services/slices/ordersSlice';
 
 export const OrderInfo: FC = () => {
+  const dispatch = useDispatch();
   const { number } = useParams<{ number: string }>();
   const ingredients = useSelector(getIngredients);
-  const [orderData, setOrderData] = useState<TOrder | null>(null);
+  const orderData = useSelector(getOrderByNumber);
 
   useEffect(() => {
-    if (!number) return;
-    getOrderByNumberApi(Number(number)).then((res) => {
-      setOrderData(res.orders[0]);
-    });
-  }, [number]);
+    dispatch(fetchOrderByNumber(Number(number)));
+  }, [dispatch, number]);
 
   /* Готовим данные для отображения */
   const orderInfo = useMemo(() => {

@@ -39,7 +39,11 @@ export const Profile: FC = () => {
       email: formValue.email
     };
     if (formValue.password) updateData.password = formValue.password;
-    dispatch(updateUser(updateData));
+    dispatch(updateUser(updateData))
+      .unwrap()
+      .then(() =>
+        setFormValue((prevState) => ({ ...prevState, password: '' }))
+      );
   };
 
   const handleCancel = (e: SyntheticEvent) => {

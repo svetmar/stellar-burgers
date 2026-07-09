@@ -10,12 +10,14 @@ import { ingredientsSlice } from './slices/ingredientsSlice';
 import { userSlice } from './slices/userSlice';
 import { constructorSlice } from './slices/constructorSlice';
 import { feedSlice } from './slices/feedSlice';
+import { ordersSlice } from './slices/ordersSlice';
 
 const rootReducer = combineSlices(
   ingredientsSlice,
   userSlice,
   constructorSlice,
-  feedSlice
+  feedSlice,
+  ordersSlice
 );
 
 const store = configureStore({
