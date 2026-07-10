@@ -68,7 +68,19 @@ const App = () => {
             <Route path='/' element={<ConstructorPage />} />
             <Route path='/feed' element={<Feed />} />
             <Route path='/feed/:number' element={<OrderInfo />} />
-            <Route path='/ingredients/:id' element={<IngredientDetails />} />
+            <Route
+              path='/ingredients/:id'
+              element={
+                <div className={styles.detailPageWrap}>
+                  <h3
+                    className={`${styles.detailHeader} text text_type_main-large`}
+                  >
+                    Детали ингредиента
+                  </h3>
+                  <IngredientDetails />
+                </div>
+              }
+            />
 
             <Route
               path='/login'
