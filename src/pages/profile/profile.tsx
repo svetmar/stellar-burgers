@@ -1,12 +1,17 @@
 import { ProfileUI } from '@ui-pages';
 import { FC, SyntheticEvent, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from '../../services/store';
+import {
+  getUser,
+  getUserError,
+  updateUser
+} from '../../services/slices/userSlice';
+import { TRegisterData } from '../../utils/burger-api';
 
 export const Profile: FC = () => {
-  /** TODO: взять переменную из стора */
-  const user = {
-    name: '',
-    email: ''
-  };
+  const dispatch = useDispatch();
+  const user = useSelector(getUser) ?? { name: '', email: '' };
+  const updateUserError = useSelector(getUserError);
 
   const [formValue, setFormValue] = useState({
     name: user.name,
@@ -29,6 +34,16 @@ export const Profile: FC = () => {
 
   const handleSubmit = (e: SyntheticEvent) => {
     e.preventDefault();
+    const updateData: Partial<TRegisterData> = {
+      name: formValue.name,
+      email: formValue.email
+    };
+    if (formValue.password) updateData.password = formValue.password;
+    dispatch(updateUser(updateData))
+      .unwrap()
+      .then(() =>
+        setFormValue((prevState) => ({ ...prevState, password: '' }))
+      );
   };
 
   const handleCancel = (e: SyntheticEvent) => {
@@ -54,8 +69,7 @@ export const Profile: FC = () => {
       handleCancel={handleCancel}
       handleSubmit={handleSubmit}
       handleInputChange={handleInputChange}
+      updateUserError={updateUserError || undefined}
     />
   );
-
-  return null;
 };
